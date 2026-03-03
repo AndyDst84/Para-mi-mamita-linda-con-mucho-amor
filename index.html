@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti, Mamá ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c8384a;
+    --rose-light: #e8758a;
+    --rose-pale: #f4c4cc;
+    --gold: #d4a843;
+    --gold-light: #f0d08a;
+    --gold-pale: #fdf3d8;
+    --pink-deep: #a63050;
+    --pink-soft: #f9e4ec;
+    --crimson: #8b1a2a;
+    --cream: #fef9f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: 
+      radial-gradient(ellipse at 20% 30%, rgba(200,56,74,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(212,168,67,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(244,196,204,0.3) 0%, transparent 70%),
+      linear-gradient(160deg, #fdf0f3 0%, #fef9f0 40%, #fdf8ec 70%, #fef4ea 100%);
+  }
+
+  /* Floating petals */
+  .petal-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .petal {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0;
+    animation: floatPetal linear infinite;
+  }
+
+  @keyframes floatPetal {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Gold top border */
+  .gold-border-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--rose), var(--gold), transparent);
+  }
+
+  /* Decorative corner flourishes */
+  .corner {
+    position: absolute;
+    font-size: 2.5rem;
+    color: var(--gold);
+    opacity: 0.6;
+    animation: cornerPulse 3s ease-in-out infinite;
+  }
+  .corner-tl { top: 20px; left: 20px; transform: rotate(-45deg); }
+  .corner-tr { top: 20px; right: 20px; transform: rotate(45deg); }
+  .corner-bl { bottom: 80px; left: 20px; transform: rotate(-135deg); }
+  .corner-br { bottom: 80px; right: 20px; transform: rotate(135deg); }
+
+  @keyframes cornerPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1) rotate(-45deg); }
+    50% { opacity: 0.8; transform: scale(1.1) rotate(-45deg); }
+  }
+  .corner-tr { animation-name: cornerPulseTR; }
+  @keyframes cornerPulseTR { 0%,100%{opacity:.4;transform:scale(1) rotate(45deg);} 50%{opacity:.8;transform:scale(1.1) rotate(45deg);} }
+  .corner-bl { animation-name: cornerPulseBL; }
+  @keyframes cornerPulseBL { 0%,100%{opacity:.4;transform:scale(1) rotate(-135deg);} 50%{opacity:.8;transform:scale(1.1) rotate(-135deg);} }
+  .corner-br { animation-name: cornerPulseBR; }
+  @keyframes cornerPulseBR { 0%,100%{opacity:.4;transform:scale(1) rotate(135deg);} 50%{opacity:.8;transform:scale(1.1) rotate(135deg);} }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    max-width: 800px;
+  }
+
+  .pre-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--rose);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+    margin-bottom: 0.5rem;
+  }
+
+  .sunflower-row {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+    margin-bottom: 1rem;
+    letter-spacing: 0.3em;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--crimson);
+    text-shadow: 3px 3px 0 rgba(212,168,67,0.25), 0 0 40px rgba(200,56,74,0.15);
+    opacity: 0;
+    animation: fadeUp 1.2s 0.9s forwards;
+    margin-bottom: 0.3rem;
+  }
+
+  .name-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2.8rem);
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1.2s 1.2s forwards;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 8px rgba(212,168,67,0.3);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+    margin-bottom: 2rem;
+  }
+  .divider-line {
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .divider-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
+  .divider span { color: var(--gold); font-size: 1.4rem; }
+
+  .hero-poem {
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-style: italic;
+    color: #7a2535;
+    line-height: 1.9;
+    opacity: 0;
+    animation: fadeUp 1s 1.8s forwards;
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .scroll-hint {
+    opacity: 0;
+    animation: fadeUp 1s 2.5s forwards;
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .scroll-hint span {
+    display: block;
+    font-size: 1.5rem;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Rose section */
+  .section-rose {
+    background: linear-gradient(135deg, #fdf0f3 0%, #fce8ee 50%, #fdf5f0 100%);
+    border-top: 2px solid rgba(212,168,67,0.3);
+    border-bottom: 2px solid rgba(212,168,67,0.3);
+  }
+
+  /* Gold section */
+  .section-gold {
+    background: linear-gradient(135deg, #fdf8ec 0%, #fef5e0 50%, #fdf9f0 100%);
+  }
+
+  /* Deep section */
+  .section-deep {
+    background: linear-gradient(135deg, var(--crimson) 0%, var(--pink-deep) 40%, #c8384a 100%);
+    color: white;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-heading.light { color: var(--crimson); }
+  .section-heading.gold-col { color: var(--gold); }
+  .section-heading.white-col { color: #fdf0f3; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+
+  .section-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--gold);
+  }
+  .section-sub.light-gold { color: var(--gold-light); }
+
+  /* Reasons grid */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .reason-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 1.8rem;
+    text-align: center;
+    box-shadow: 0 4px 30px rgba(200,56,74,0.1), 0 1px 6px rgba(212,168,67,0.15);
+    border: 1px solid rgba(212,168,67,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .reason-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+  }
+  .reason-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(200,56,74,0.2);
+  }
+  .reason-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .reason-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--crimson);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+  .reason-card p {
+    font-size: 1rem;
+    color: #6b3040;
+    line-height: 1.7;
+  }
+
+  /* Sunflower section decorative */
+  .sunflower-big {
+    font-size: 5rem;
+    display: block;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    animation: spin-slow 8s linear infinite;
+  }
+  @keyframes spin-slow {
+    0% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+    100% { transform: rotate(-5deg); }
+  }
+
+  /* Letter block */
+  .letter-block {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    backdrop-filter: blur(10px);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .letter-text {
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    line-height: 2;
+    color: #fff;
+    font-style: italic;
+    text-align: center;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.2);
+  }
+
+  .letter-sign {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--gold-light);
+    text-align: right;
+    margin-top: 2rem;
+    display: block;
+  }
+
+  /* Floating hearts in deep section */
+  .floating-hearts {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .fheart {
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: floatHeart linear infinite;
+  }
+  @keyframes floatHeart {
+    0% { transform: translateY(100%) scale(0.5); opacity: 0; }
+    20% { opacity: 0.4; }
+    80% { opacity: 0.3; }
+    100% { transform: translateY(-120%) scale(1); opacity: 0; }
+  }
+
+  /* Footer */
+  .footer {
+    background: linear-gradient(135deg, var(--crimson) 0%, #7a1020 100%);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--rose-pale);
+    position: relative;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .footer-line { font-size: 1.1rem; opacity: 0.8; }
+  .footer-sunflower { font-size: 2.5rem; margin-top: 1.5rem; display: block; }
+  .footer-border {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--rose-light), var(--gold), transparent);
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Gold ornament row */
+  .ornament-row {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    margin: 1.5rem 0;
+    opacity: 0.7;
+  }
+
+  /* ─── GALLERY ─── */
+  .section-gallery {
+    background: linear-gradient(160deg, #fef9f0 0%, #fdf0f3 50%, #fef5e0 100%);
+    border-top: 2px solid rgba(212,168,67,0.3);
+    border-bottom: 2px solid rgba(212,168,67,0.3);
+  }
+
+  .gallery-featured {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 30px rgba(200,56,74,0.18), 0 2px 8px rgba(212,168,67,0.2);
+    border: 3px solid rgba(212,168,67,0.4);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    aspect-ratio: 3/4;
+    background: #f8e8ec;
+  }
+  .gallery-item.landscape {
+    aspect-ratio: 4/3;
+  }
+  .gallery-item.portrait-tall {
+    aspect-ratio: 2/3;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.04) rotate(-0.5deg);
+    box-shadow: 0 16px 50px rgba(200,56,74,0.3), 0 4px 16px rgba(212,168,67,0.35);
+    z-index: 2;
+  }
+
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to top, rgba(139,26,42,0.4), transparent);
+    pointer-events: none;
+  }
+
+  .gallery-item .caption {
+    position: absolute;
+    bottom: 10px; left: 0; right: 0;
+    text-align: center;
+    color: rgba(255,255,255,0.9);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+    padding: 0 0.5rem;
+    z-index: 1;
+  }
+
+  .gallery-featured-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(200,56,74,0.25), 0 2px 12px rgba(212,168,67,0.25);
+    border: 4px solid var(--gold);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    width: 280px;
+    height: 360px;
+  }
+  .gallery-featured-item:hover {
+    transform: scale(1.03) rotate(0.5deg);
+    box-shadow: 0 16px 60px rgba(200,56,74,0.35);
+  }
+  .gallery-featured-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .gallery-featured-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(to top, rgba(139,26,42,0.5), transparent);
+    pointer-events: none;
+  }
+  .gallery-featured-item .caption {
+    position: absolute;
+    bottom: 14px; left: 0; right: 0;
+    text-align: center;
+    color: rgba(255,255,255,0.95);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.15rem;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    z-index: 1;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(80,5,15,0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 88vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+    border: 3px solid var(--gold);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px; right: 28px;
+    font-size: 2.5rem;
+    color: var(--gold-light);
+    cursor: pointer;
+    line-height: 1;
+    background: none; border: none;
+    font-family: serif;
+  }
+
+  @media (max-width: 640px) {
+    .gallery-grid { grid-template-columns: repeat(2,1fr); }
+    .gallery-featured { flex-direction: column; align-items: center; }
+    .gallery-featured-item { width: 260px; height: 330px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Floating petals layer -->
+<div class="petal-layer" id="petalLayer"></div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="gold-border-top"></div>
+  <div class="corner corner-tl">✿</div>
+  <div class="corner corner-tr">✿</div>
+  <div class="corner corner-bl">✿</div>
+  <div class="corner corner-br">✿</div>
+
+  <div class="hero-content">
+    <p class="pre-title">Con todo el amor del mundo, para ti...</p>
+    <div class="sunflower-row">🌻 🌹 🌻</div>
+    <h1 class="main-title">Mamá,</h1>
+    <div class="name-title">Tatiana Marisol Isbes Maza</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span>❤</span>
+      <div class="divider-line right"></div>
+    </div>
+
+    <p class="hero-poem">
+      Eres la luz que guía mis pasos,<br>
+      el abrazo que nunca se olvida,<br>
+      la fuerza que me dio la vida<br>
+      y el amor más grande de todos.
+    </p>
+
+    <div class="scroll-hint">
+      Descubre tu homenaje
+      <span>↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RAZONES ─── -->
+<section class="section section-rose">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="ornament-row">✦ ✦ ✦</div>
+      <h2 class="section-heading light">Por qué eres la mejor mamá</h2>
+      <p class="section-sub">Cada día me recuerda lo afortunado que soy</p>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="reason-card reveal">
+        <div class="reason-icon">💛</div>
+        <h3>Tu amor incondicional</h3>
+        <p>No hay distancia ni circunstancia que detenga el amor que me das. Siempre estás ahí, sin importar nada.</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-icon">🌻</div>
+        <h3>Tu alegría que ilumina</h3>
+        <p>Como los girasoles que tanto amas, siempre buscas la luz y la contagias a todos los que te rodean.</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-icon">🌹</div>
+        <h3>Tu fuerza y tu ternura</h3>
+        <p>Eres fuerte como la raíz de una flor y delicada como sus pétalos. Una combinación perfecta e incomparable.</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-icon">✨</div>
+        <h3>Tu sabiduría</h3>
+        <p>Cada consejo tuyo lleva el peso del amor. Me has enseñado a ser mejor persona con cada palabra y cada ejemplo.</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-icon">🏡</div>
+        <h3>El hogar que creaste</h3>
+        <p>No es la casa, eres tú. Donde tú estás, ahí está mi hogar. Tu presencia lo transforma todo.</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-icon">❤️</div>
+        <h3>Tu corazón sin límites</h3>
+        <p>El amor de una madre no tiene medida. El tuyo desborda, llena, abraza y sana todo lo que toca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GIRASOLES ─── -->
+<section class="section section-gold">
+  <div class="section-inner" style="text-align:center;">
+    <div class="reveal">
+      <span class="sunflower-big">🌻</span>
+      <h2 class="section-heading gold-col" style="color:var(--crimson);">Para ti, que amas los girasoles</h2>
+      <p class="section-sub">Como ellos, siempre miras hacia el sol</p>
+    </div>
+
+    <div class="reveal" style="max-width:600px;margin:0 auto;margin-top:2rem;">
+      <p style="font-size:1.25rem;line-height:2;color:#7a2535;font-style:italic;">
+        El girasol siempre busca la luz del sol,<br>
+        igual que yo siempre busco tu sonrisa.<br>
+        Tú eres mi norte, mi calor, mi brisa,<br>
+        el centro del que gira mi corazón.
+      </p>
+    </div>
+
+    <div class="ornament-row reveal" style="font-size:3rem;letter-spacing:1rem;margin-top:2.5rem;">🌻🌻🌻🌻🌻</div>
+
+    <div class="reveal" style="margin-top:3rem;">
+      <p style="font-size:1.1rem;color:#9a3040;line-height:1.9;max-width:580px;margin:0 auto;">
+        Cada vez que veas un girasol, recuerda que hay alguien que te quiere 
+        con una intensidad que supera incluso la de esa flor girando hacia el sol. 
+        Ese alguien soy yo, tu hijo, eternamente agradecido de tenerte.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── GALERÍA DE FOTOS ─── -->
+<section class="section section-gallery">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="ornament-row">🌻 ❤️ 🌻</div>
+      <h2 class="section-heading light">Momentos que guardo en el corazón</h2>
+      <p class="section-sub">Cada foto, un recuerdo que atesoro</p>
+    </div>
+
+    <!-- Featured: birthday photos with sunflowers -->
+    <div class="gallery-featured reveal">
+      <div class="gallery-featured-item" onclick="openLightbox('')">
+        <img src="Picture_4.jpg" alt="Mamá en su cumpleaños con girasoles" />
+        <div class="caption">🌻 Feliz cumpleaños, mamá</div>
+      </div>
+      <div class="gallery-featured-item" onclick="openLightbox('')">
+        <img src="Picture_5.jpg" alt="Mamá con ramo de girasoles" />
+        <div class="caption">❤️ Tu sonrisa lo es todo</div>
+      </div>
+    </div>
+
+    <!-- Grid: family and other photos -->
+    <div class="gallery-grid reveal" style="margin-top:1.5rem;">
+      <div class="gallery-item" onclick="openLightbox('')">
+        <img src="Picture_1.jpg" alt="Familia" />
+        <div class="caption">🏡 Nuestra familia</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('')">
+        <img src="Picture_2.jpg" alt="Mamá con hijo" />
+        <div class="caption">💛 Siempre juntos</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('')">
+        <img src="Picture_3.jpg" alt="Mamá" />
+        <div class="caption">🌹 Mi mayor orgullo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="Foto ampliada" onclick="event.stopPropagation()" />
+</div>
+
+<!-- ─── CARTA ─── -->
+<section class="section section-deep">
+  <div class="floating-hearts" id="floatingHearts"></div>
+  <div class="section-inner" style="position:relative;z-index:1;">
+    <div class="reveal">
+      <h2 class="section-heading white-col">Una carta desde el alma</h2>
+      <p class="section-sub light-gold">Palabras que salen del corazón</p>
+    </div>
+
+    <div class="letter-block reveal">
+      <p class="letter-text">
+        Mamá,<br><br>
+        No existen palabras suficientes en ningún idioma para describir 
+        todo lo que significas para mí. Desde que abrí los ojos al mundo, 
+        tú has sido mi mayor riqueza.<br><br>
+        Me enseñaste que el amor no se dice solo con palabras, 
+        sino con presencia, con sacrificio, con ese abrazo que todo lo cura.<br><br>
+        Tatiana Marisol — tu nombre lo llevo grabado en el alma — 
+        eres, has sido y siempre serás <em>la mejor mamá del mundo</em>.<br><br>
+        Te quiero con todo lo que soy y todo lo que seré. 
+        Gracias por existir, gracias por amarme, gracias por ser tú.
+      </p>
+      <span class="letter-sign">Con amor eterno, tu hijo ❤️</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="footer-name">Tatiana Marisol Isbes Maza</div>
+  <p class="footer-line">La mejor mamá del mundo · Para siempre amada</p>
+  <span class="footer-sunflower">🌻 ❤️ 🌻</span>
+  <div class="footer-border"></div>
+</footer>
+
+<script>
+  // ── Floating petals/flowers ──
+  const petalLayer = document.getElementById('petalLayer');
+  const petals = ['🌸','🌺','✿','🌹','💛','❤️','🌻','✦'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random() * petals.length)];
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 14) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    petalLayer.appendChild(p);
+  }
+
+  // ── Floating hearts in deep section ──
+  const heartsContainer = document.getElementById('floatingHearts');
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'fheart';
+    h.textContent = ['❤️','💛','🌻','✦','💗'][Math.floor(Math.random() * 5)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.bottom = '0';
+    h.style.animationDuration = (6 + Math.random() * 10) + 's';
+    h.style.animationDelay = (Math.random() * 8) + 's';
+    heartsContainer.appendChild(h);
+  }
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Lightbox
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+</script>
+</body>
+</html>
